@@ -1,0 +1,17 @@
+[project]
+name = "section174-tax"
+version = "0.1.0"
+description = "Section 174 R&D tax-credit prep. Reads a client's GitHub repos, classifies QRE-eligible activity, drafts qualified-research-expense schedules. CPAs subcontract for $2-10K/engagement."
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.55.0", "click>=8.1.0", "pydantic>=2.9.0",
+    "httpx>=0.27.0", "tenacity>=9.0.0", "PyGithub>=2.5.0",
+]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+sec174 = "src.cli:cli"
